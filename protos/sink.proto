@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package sink;
+
+service SinkService {
+    rpc GetSubjectEvents(Subject) returns (stream Event);
+}
+
+message Subject {
+    string id = 1;
+    uint64 from = 2;
+    optional uint64 to = 3;
+}
+
+message Event {
+    bytes data = 1;
+}
